@@ -215,3 +215,109 @@ footer {
         background-color: #111111;
     }
 }
+
+/* ===== Mobile responsive alignment (added 28 Dec 2026) =====
+   Desktop design/content unchanged; rules below apply only on
+   tablets/phones so nothing overflows, overlaps or gets clipped. */
+@media (max-width: 768px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    height: auto !important;
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible !important;
+  }
+  body {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+  }
+  /* Navigation: wrap onto two lines instead of running off-screen,
+     and sit in normal flow (sticky) so it never covers content. */
+  nav, nav.navbar, .navbar {
+    position: sticky !important;
+    top: 0;
+    width: 100%;
+    padding: 8px 4px !important;
+  }
+  nav ul, .navbar ul {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+  nav ul li, .navbar li { margin: 0 !important; }
+  nav ul li a, .navbar a {
+    display: block;
+    font-size: 15px !important;
+    padding: 8px 7px !important;
+    white-space: nowrap;
+  }
+  #video-toggle { top: auto !important; bottom: 12px !important; right: 8px !important; padding: 6px 10px !important; font-size: 13px; }
+  /* Headings and text fit the screen */
+  header { padding: 32px 16px 16px !important; }
+  .animate-text { font-size: 32px !important; line-height: 1.2; overflow-wrap: break-word; }
+  .animate-subheading { font-size: 18px !important; line-height: 1.4; }
+  h1 { font-size: 1.8em !important; line-height: 1.25; overflow-wrap: break-word; }
+  h2 { font-size: 1.35em; line-height: 1.3; }
+  h3 { font-size: 1.3em !important; }
+  .intro-heading { font-size: 2em !important; letter-spacing: normal !important; }
+  .intro-description { font-size: 1.1em !important; }
+  p, li { overflow-wrap: break-word; line-height: 1.6; }
+  ul, ol { padding-left: 24px !important; }
+  .rainbow-text { font-size: 1em !important; padding: 4px !important; }
+  /* Containers: full width with breathing room, page can scroll */
+  .intro-container {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 24px 16px !important;
+  }
+  .intro-content { text-align: left !important; }
+  .intro-content h1, .intro-content h2 { text-align: center; }
+  .main-container, .test-container, .content, section {
+    width: auto !important;
+    max-width: 100% !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+    padding: 16px !important;
+  }
+  .social-box, .about-us, .intro {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 16px 12px !important;
+    padding: 16px !important;
+  }
+  .contact-container { flex-direction: column !important; align-items: stretch !important; }
+  .contact-container .social-box { margin: 0 !important; }
+  .email-section { flex-direction: column !important; }
+  /* Images/media never wider than the screen */
+  img, video { max-width: 100% !important; height: auto !important; }
+  body .image-link { max-width: 100%; }
+  body .image-link img { width: 100% !important; max-width: 350px; height: auto !important; }
+  .social-section img { width: auto !important; max-width: 80px !important; }
+  .facebook-box .social-section img { max-width: 150px !important; }
+  /* Forms and buttons */
+  input[type="password"], input { width: 100% !important; max-width: 100% !important; font-size: 16px !important; }
+  .btn, button, .enter-btn { max-width: 100%; white-space: normal; }
+  .enter-btn { display: inline-block; padding: 12px 24px !important; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  th, td { padding: 10px !important; }
+  .footer, footer { position: static !important; margin: 20px 12px !important; text-align: center; }
+}
+@media (max-width: 480px) {
+  .animate-text { font-size: 28px !important; }
+  nav ul li a, .navbar a { font-size: 14px !important; padding: 7px 5px !important; }
+  .main-container, .test-container, .content, section,
+  .social-box, .about-us, .intro { margin-left: 8px !important; margin-right: 8px !important; }
+}
