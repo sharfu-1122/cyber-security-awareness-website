@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Your Cybersecurity Skills</title>
+    <link rel="stylesheet" href="styles1.css">
+
+    <style>
+        /* Disable text selection */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        #bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #video-toggle {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar li {
+            margin: 0 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #00ffcc;
+        }
+
+        /* Test Container */
+        .test-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2em;
+            color: #333;
+            margin: 20px 0;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .social-box {
+            margin: 20px 0;
+            padding: 15px;
+            background: none;
+            border-radius: 8px;
+            
+        }
+
+        .challenge-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .options-list li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .options-list li:hover {
+            transform: translateX(10px);
+            background: black;
+            animation: rainbow 2s infinite;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        #score {
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #333;
+            color: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar li {
+                margin: 10px 0;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .test-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Video -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video" poster="poster.jpg">
+            <source src="ii.mp4" type="video/mp4">
+        </video>
+        <button id="video-toggle">Pause Video</button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li title="Home"><a href="home.html">Home</a></li>
+            <li title="About"><a href="about.html">About</a></li>
+            <li title="Intro"><a href="intro.html">Intro</a></li>
+            <li title="Treads"><a href="threads.html">Threads</a></li>
+            <li title="Test Your Skills"><a href="test-your-skills.html">Test Your Skills</a></li>
+            <li title="Contact"><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="test-container">
+        <h1 class="animate-text">Test Your Cybersecurity Skills</h1>
+        <div class="social-box">
+            <p class="challenge-text" id="challenge">Loading challenge...</p>
+            <ul class="options-list" id="options">
+                <!-- Options will be populated by JavaScript -->
+            </ul>
+            <div id="feedback"></div>
+            <div id="score">Score: 0</div>
+            <button id="next-challenge" style="display: none;">Next Challenge</button>
+        </div>
+    </div>
+
+    <script>
+        const challenges = [
+            {
+                text: "You receive an email from your bank asking you to click a link to verify your account due to 'suspicious activity.' The email address is 'support@bank-secures.com.' Is this phishing?",
+                options: ["Yes", "No"],
+                correct: "Yes",
+                feedback: "Correct! The domain 'bank-secures.com' is not a legitimate bank domain, and urgent requests for verification are common phishing tactics."
+            },
+            {
+                text: "An email from 'hr@yourcompany.com' asks you to download an attachment to review a new policy. Your company's domain is 'yourcompany.com.' Is this phishing?",
+                options: ["Yes", "No"],
+                correct: "No",
+                feedback: "Correct! The email comes from your company's legitimate domain, and policy updates via attachment are reasonable."
+            },
+            {
+                text: "You get a text message saying you’ve won a prize and need to enter your credit card details at 'win-prize-now.co' to claim it. Is this phishing?",
+                options: ["Yes", "No"],
+                correct: "Yes",
+                feedback: "Correct! Unsolicited prize notifications and suspicious domains like 'win-prize-now.co' are classic phishing signs."
+            }
+        ];
+
+        let currentChallenge = 0;
+        let score = 0;
+
+        function loadChallenge() {
+            const challenge = challenges[currentChallenge];
+            document.getElementById("challenge").textContent = challenge.text;
+            const optionsList = document.getElementById("options");
+            optionsList.innerHTML = "";
+            challenge.options.forEach(option => {
+                const li = document.createElement("li");
+                li.textContent = option;
+                li.addEventListener("click", () => checkAnswer(option));
+                optionsList.appendChild(li);
+            });
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("next-challenge").style.display = "none";
+        }
+
+        function checkAnswer(selected) {
+            const challenge = challenges[currentChallenge];
+            const feedback = document.getElementById("feedback");
+            if (selected === challenge.correct) {
+                feedback.textContent = challenge.feedback;
+                feedback.style.color = "green";
+                score += 1;
+            } else {
+                feedback.textContent = `Wrong! ${challenge.feedback}`;
+                feedback.style.color = "red";
+            }
+            document.getElementById("score").textContent = `Score: ${score}`;
+            document.getElementById("next-challenge").style.display = "block";
+            document.querySelectorAll(".options-list li").forEach(li => li.style.pointerEvents = "none");
+        }
+
+        document.getElementById("next-challenge").addEventListener("click", () => {
+            currentChallenge = (currentChallenge + 1) % challenges.length;
+            loadChallenge();
+        });
+
+        // Video toggle script
+        const video = document.getElementById("bg-video");
+        const toggleButton = document.getElementById("video-toggle");
+        toggleButton.addEventListener("click", () => {
+            if (video.paused) {
+                video.play();
+                toggleButton.textContent = "Pause Video";
+            } else {
+                video.pause();
+                toggleButton.textContent = "Play Video";
+            }
+        });
+
+        // Disable right-click and drag
+        document.addEventListener("contextmenu", event => event.preventDefault());
+        document.addEventListener("dragstart", event => event.preventDefault());
+
+        // Load first challenge
+        loadChallenge();
+    </script>
+</body>
+</html>

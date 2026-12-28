@@ -1,0 +1,217 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #2f2f2f;
+    color: white;
+    animation: backgroundAnimation 5s infinite alternate;
+}
+/* Full screen video background */
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+#bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+nav {
+    background-color: #333;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 10px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px;
+}
+.navbar li {
+  margin: 0 20px;
+  perspective: 1000px; /* Adds 3D depth */
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: block;
+  position: relative;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d; /* Enables 3D transformations */
+}
+
+/* 3D Flip Animation on Hover */
+.navbar a:hover {
+  animation: flip3D 0.6s ease forwards;
+}
+
+@keyframes flip3D {
+  0% {
+    transform: rotateY(0deg);
+    background-color: #333;
+  }
+  50% {
+    transform: rotateY(90deg); /* Halfway through flip */
+  }
+  100% {
+    transform: rotateY(180deg); /* Full flip */
+    background-color: #007bff; /* Changes background on flip */
+  }
+}
+
+/* Ensure content below navbar isn’t overlapped */
+.intro-container {
+  margin-top: 60px; /* Adjust based on navbar height */
+}
+
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.animate-text {
+    font-size: 50px;
+    font-weight: bold;
+    color: #32CD32;
+    animation: zoomIn 1.5s ease-out;
+}
+
+.animate-subheading {
+    font-size: 24px;
+    font-weight: 300;
+    color: #ffffff;
+    animation: fadeIn 3s ease-in-out;
+}
+
+
+h1 {
+    font-size: 3em;
+    color: #F5D300;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.test-section {
+    
+    
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+margin-top: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    
+    border-radius: 10px;
+
+}
+
+h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+input[type="password"] {
+    padding: 10px;
+    font-size: 1.2em;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 5px;
+    border: 2px solid #F5D300;
+    background-color: #444;
+    color: white;
+    margin-bottom: 10px;
+}
+
+#strength-output {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: #F5D300;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes backgroundAnimation {
+    0% {
+        background-color: #2f2f2f;
+    }
+    100% {
+        background-color: #111111;
+    }
+}

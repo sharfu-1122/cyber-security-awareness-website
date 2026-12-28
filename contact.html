@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cyber Security</title>
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Add qrcode.js library -->
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <style>
+        /* Inline CSS for this example; move to styles1.css for production */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .social-box {
+            text-align: center;
+            padding: 15px 25px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+        .social-box h2 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .email-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+     
+        #qr-code {
+            display: inline-block;
+        }
+        .social-section img {
+            max-width: 80px; /* Default size for Instagram */
+            height: auto;
+            transition: transform 0.3s;
+        }
+        .social-section img:hover {
+            transform: scale(1.1);
+        }
+        /* Specific styling for Facebook image */
+        .facebook-box .social-section img {
+            max-width: 150px; /* Increased size for Facebook */
+        }
+        @media (max-width: 900px) {
+            .contact-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .social-box {
+                max-width: 100%;
+            }
+            .email-section {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="contact-page">
+    <!-- Background Video -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video">
+            <source src="ii.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li title="Home"><a href="home.html">Home</a></li>
+            <li title="About"><a href="about.html">About</a></li>
+            <li title="Intro"><a href="intro.html">Intro</a></li>
+            <li title="Threads"><a href="threads.html">Threads</a></li>
+            <li title="Contact"><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <br><br>
+        <h1 class="animate-text">Contact Us</h1>
+        <p class="animate-subheading">Reach us by following</p>
+
+        <!-- All Boxes in One Line -->
+        <div class="contact-container">
+            <!-- Email Section -->
+            <div class="social-box">
+                <h2>Email Us</h2>
+                <div class="email-section">
+                    <a href="mailto:zabu1162@gmail.com">
+                        <button class="btn" onclick="alertMessage()">Send Mail</button>
+                    </a>
+                    <div id="qr-code"></div>
+                </div>
+                <p>Scan or click to email</p>
+            </div>
+
+            <!-- Facebook Section with Larger Image -->
+            <div class="social-box facebook-box">
+                <h2>Follow us on Facebook</h2>
+                <div class="social-section">
+                    <a href="https://m.facebook.com/talha.qaiser.142/" class="image-link" target="_blank">
+                        <img src="f.jpg" alt="Facebook" class="Image-button">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instagram Section -->
+            <div class="social-box">
+                <h2>Follow us on Instagram</h2>
+                <div class="social-section">
+                    <a href="https://www.instagram.com/gaffari232024/" target="_blank">
+                        <img src="i.jpg" alt="Instagram" class="Image-button">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- QR code script -->
+    <script>
+        new QRCode(document.getElementById("qr-code"), {
+            text: "mailto:zabu1162@gmail.com",
+            width: 128,
+            height: 128
+        });
+
+        function alertMessage() {
+            alert("Opening your email client to send a message!");
+        }
+    </script>
+</body>
+</html>

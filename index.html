@@ -1,0 +1,85 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Homepage</title>
+    <link rel="stylesheet" href="styles1.css">
+ 
+ <style>
+    /* Disable text selection */
+    body {
+      -webkit-user-select: none; /* Safari */
+      -moz-user-select: none; /* Firefox */
+      -ms-user-select: none; /* Internet Explorer/Edge */
+      user-select: none; /* Non-prefixed version, for modern browsers */
+    }
+ /* Optional: Disable context menu (right-click) */
+    body {
+      -webkit-user-select: none; 
+      -moz-user-select: none; 
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+<!-- Background Video -->
+  <div class="video-background">
+    <video autoplay muted loop id="bg-video">
+      <source src="ii.mp4" type="video/mp4">
+    </video>
+  </div>
+            
+   
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+        
+            <li title="Home"><a href="home.html">Home</a></li>
+            <li title="About"><a href="about.html">About</a></li>
+            <li title="Intro"><a href="intro.html">Intro</a></li>
+            <li title="Treads"><a href="threads.html">Threads</a></li>
+            <li title="Contact"><a href="contact.html">Contact</a></li>
+             
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <header>
+            <br><h1 class="animate-text">Welcome to Cyber Security</h1><br><br>
+            <p class="animate-subheading">Protecting Your Digital World</p><br>
+
+            <a href = "pas check.html"><button class="btn" onclick="alertMessage()">Test Password Strenght</button></a>
+        </header>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="social-box">
+        <h2></h2>
+ <p>At Cyber Security, we focus on providing top-notch solutions for protecting your digital presence from potential threats. Our aim is to ensure that your personal and professional data is always safe from cyber-attacks.</p>
+<p>Cybersecurity involves practices designed to protect computers, networks, and data from unauthorized access, theft, or damage.</p>
+    </section>
+           
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Cyber Security | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+<script>
+    // Disable right-click context menu
+    document.addEventListener('contextmenu', function (event) {
+      event.preventDefault();
+    });
+
+    // Optional: Disable drag and drop functionality to prevent text dragging
+    document.addEventListener('dragstart', function (event) {
+      event.preventDefault();
+    });
+  </script>
+</body>
+</html>

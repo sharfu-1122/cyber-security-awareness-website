@@ -1,0 +1,55 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <!-- Background Video -->
+  <div class="video-background">
+    <video autoplay muted loop id="bg-video">
+      <source src="ii.mp4" type="video/mp4">
+    </video>
+  </div>
+                 <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+        
+            <li title="Home"><a href="home.html">Home</a></li>
+            <li title="About"><a href="about.html">About</a></li>
+            <li title="Intro"><a href="intro.html">Intro</a></li>
+            <li title="Treads"><a href="threads.html">Threads</a></li>
+            <li title="Contact"><a href="contact.html">Contact</a></li>
+             
+        </ul>
+    </nav>
+<br><br>
+    <div class="main-container">
+        <header>
+            <h1 class="animate-text">Cyber Security Test</h1>
+        </header>
+
+        <section class="intro">
+            <h3 class="animate-text">Welcome to the Cyber Security Test Page</h3>
+            
+        </section>
+
+        <!-- Test Section: Password Strength Checker -->
+        <section class="test-section">
+            <h3 class="animate-subheading">Password Strength Checker</h3>
+            
+            <input type="password" id="password" placeholder="Enter password" oninput="checkPasswordStrength()">
+            <div id="strength-output"></div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Cyber Security. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
